@@ -187,7 +187,7 @@ D:\onedrive\block\
 | 事项 | 约定 |
 |---|---|
 | 图片 | 放在 `assets/images/<主题>/`，正文用绝对路径 `/assets/images/PCIE/xxx.png` |
-| 代码 | 用围栏代码块并标语言（`text` / `systemverilog` / `bash` / `python`），由 rouge 高亮 |
+| 代码 | 用围栏代码块并标语言（`text` / `verilog` / `bash` / `python`）。**SystemVerilog 代码请标 `verilog`**：GitHub Pages 用的 Rouge 3.26 没有 `systemverilog` 词法器，标它会退化成无高亮的纯文本；Rouge 的 `verilog` 词法器实际包含 `class` / `virtual` / `logic` / `always_comb` 等 SV 关键字 |
 | 表格 | 正常 Markdown 表格即可，样式已有表格边框（见提交 `37a90ff`） |
 | 标题 | 从 `##` 开始；同一页不要重复同名标题（历史 bug：`29167e8` 修过重复标题） |
 | 链接 | 站内用 `/archive/` 这类绝对路径；站外用完整 URL |
@@ -427,6 +427,8 @@ git push origin main
 
 **2026-11-28 已完成**：文章按主题目录归档（SystemVerilog / PCIe / AXI / 体系结构 / RTL / HDMI / 算法 / 随笔 / 其他），首页改为按目录分组的索引并取消分页；AXI 握手、动态时钟 AXI 配置、AXI2CHI Order Buffer、体系结构基础四篇补齐日期与 front matter 后发布。
 
+**2026-11-28 另已完成**：修复 SystemVerilog 代码块渲染——15 处围栏从 `systemverilog` 改为 `verilog`（Rouge 3.26 没有 SV 词法器），并在 `assets/css/custom.css` 补统一代码块样式（深色背景、内边距、横向滚动、行内代码底色）。
+
 **推送后线上验证**：Pages 构建成功；`/archive/` 出现 2026-11-05 文章；`/sitemap.txt` 共 32 条（8 个页面 + 24 篇文章）且域名均为 `https://lordtosky.github.io`；文章页无 Disqus 脚本；`/CHANGELOG/`、`/Gemfile`、`/tmp/*` 等已 404。
 
 **2026-11-28 验证**：Pages 构建成功；首页按 9 个主题分组列出 29 篇文章；`/sitemap.txt` 33 条（4 个页面 + 29 篇文章）；抽查文章 URL 未变；`/blog/page2/` 已 404。
@@ -520,7 +522,7 @@ git push origin main
 | 侧栏 Sponsored 图片 | `_layouts/default.html:110` + `assets/images/Dust_Bunny.jpg` | 不需要可删整块 |
 | 侧栏 Recommended Websites | `_layouts/default.html:121–149` | 友链 |
 | 页脚社交/版权 | `_layouts/default.html:160–177` | 换成自己的 |
-| 站点样式 | `assets/css/custom.css` | 主样式；`syntax.css` 管代码高亮 |
+| 站点样式 | `assets/css/custom.css` | 主样式；末尾追加了代码块兜底样式（深色背景、横向滚动）；`syntax.css` 管 rouge 配色 |
 | 搜索行为 | `assets/js/custom.js:35–40` | 当前是 Google `site:` 搜索 |
 | 404 页 | `404.html` | 图 `assets/images/404_minions.jpg` |
 | 归档页/标签页 | `archive.html` / `tags.html` | 一般不需要动 |
@@ -537,6 +539,7 @@ git push origin main
 | 新文章 404 | 文件名没有 `YYYY-MM-DD-` 前缀；文件在 `_posts` 之外；文件名大小写与链接不一致 | 重命名到 `_posts/` 根或带日期前缀的子目录 |
 | 页面能开但没样式/标题怪 | 缺 front matter → 用文件名当标题；`layout` 写错 | 补 front matter，`layout: post` |
 | 图片不显示 | 路径写错；误用相对路径；文件在 `tmp/` | 统一 `/assets/images/...` 绝对路径 |
+| 代码块没有高亮、白底浅字看不清 | 语言标注用了 Rouge 不支持的词法器（如 `systemverilog`） | 改成 `verilog`；未知语言的代码块样式已在 `assets/css/custom.css` 兜底 |
 | 首页分组不对 / 某目录文章不显示 | `index.html` 的 `sections` 没包含该目录 | 在列表里补 `目录名|显示名` |
 | 评论跑到别人站点 | Disqus shortname 曾是 `nagekar`（现已关闭评论） | 启用前先在 disqus.com 注册并填自己的 shortname |
 | 站内搜索跳到错误站点 | `custom.js` 的 `site:` 域名 | 改为 `site:lordtosky.github.io` |

@@ -56,7 +56,7 @@ state_q -------------> Moore 输出译码 --------> start/req/enable
 
 端口声明不合并堆叠。这样在代码审查、波形搜索、接口增删和连接检查时，每个信号都更容易被独立定位。
 
-```systemverilog
+```verilog
 module hdmi_link_manager (
     input  logic         clk_sys,
     input  logic         rst_n,
@@ -77,7 +77,7 @@ module hdmi_link_manager (
 
 状态机保留标准的 `state_q/state_d` 两段形式。`state_d` 的默认值保证未匹配的路径保持当前状态，`default` 则把非法编码导向受控错误状态。
 
-```systemverilog
+```verilog
 always_comb begin
     state_d = state_q;
 
@@ -116,7 +116,7 @@ end
 
 候选位图属于一次 HPD 会话：EDID 解析成功后装载；PLL 失败或运行中失锁时清除当前 bit；HPD 断开时整体清零。
 
-```systemverilog
+```verilog
 always_ff @(posedge clk_sys or negedge rst_n) begin
     if (!rst_n || !hpd_connected) begin
         available_vic_q <= '0;
@@ -135,7 +135,7 @@ end
 
 选择器输出 `selected_vic` 是握手结果，不是长期稳定的配置寄存器。管理器在 `WAIT_SELECT` 接收成功结果时锁存 `pll_target_vic`：
 
-```systemverilog
+```verilog
 always_ff @(posedge clk_sys or negedge rst_n) begin
     if (!rst_n || !hpd_connected) begin
         pll_target_vic <= '0;
@@ -156,7 +156,7 @@ PLL 超时计数和 Core 启动计数分开实现。每个计数器只有“复�
 
 这也使超时条件成为可读的纯组合信号：
 
-```systemverilog
+```verilog
 assign pll_attempt_failed =
     (pll_reconfig_done && (pll_reconfig_error || !pixel_pll_locked)) ||
     (!pll_reconfig_done && pll_count_q >= PLL_LIMIT - 1'b1);
@@ -170,7 +170,7 @@ assign pll_attempt_failed =
 
 命令型接口都由 `state_q` 直接译码：
 
-```systemverilog
+```verilog
 assign edid_read_start     = state_q == ISSUE_READ;
 assign mode_select_start   = state_q == ISSUE_SELECT;
 assign pll_reconfig_start = state_q == ISSUE_PLL;

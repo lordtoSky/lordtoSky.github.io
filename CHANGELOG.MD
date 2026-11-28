@@ -28,6 +28,15 @@
 
 ---
 
+## 2026-11-28 · 修复 SystemVerilog 代码块渲染
+
+- 问题：线上 SystemVerilog 代码块输出为裸 `<pre><code class="language-systemverilog">`，没有 token 高亮；`syntax.css` 又给裸 `<pre>` 设了浅色文字而没有深色背景，白底浅灰字几乎看不清。
+- 原因：GitHub Pages 使用的 Rouge 3.26 没有 `systemverilog` 词法器（`lib/rouge/lexers/systemverilog.rb` 不存在），kramdown 找不到 lexer 就退化为纯文本；而 Rouge 的 `verilog` 词法器实际已包含 `class` / `virtual` / `logic` / `always_comb` 等 SystemVerilog 关键字。
+- 修复：15 处围栏由 `systemverilog` 改为 `verilog`（HDMI 项目日志 4、RTL 状态机 6、virtual 4、function/task 4）；`assets/css/custom.css` 末尾增加统一的代码块样式（深色背景、内边距、横向滚动）与行内代码底色，未识别语言的块也不会再白底浅字。
+- 文件：`_posts/HDMI/2026-11-02-HDMI-DDC-EDID-control-path.md`、`_posts/RTL/2026-11-05-RTL-FSM-Register-Ownership-Style.md`、`_posts/SystemVerilog/2026-11-28-SystemVerilog-virtual.md`、`_posts/SystemVerilog/2026-11-28-SystemVerilog-function-and-task.md`、`assets/css/custom.css`、`README.md`、`CHANGELOG.MD`
+- 验证：推送后检查 SV 文章代码块出现 `<div class="language-verilog ..."><div class="highlight">` 与 `<span class="k">` 等 token；`custom.css` 生效；抽查其余文章代码块背景一致。
+- 提交：本次推送
+
 ## 2026-11-28 · 发布剩余笔记（AXI / 体系结构）
 
 - 内容：把 3 篇没有日期前缀的草稿补 front matter、移入 `_posts/AXI/` 并发布：《AXI 通道握手完成判断》《Clocking Wizard 动态时钟的 AXI 重配置》《AXI2CHI Order Buffer 设计思路》；同时发布 `_posts/体系结构/2026-11-16-体系结构基础知识.md`。

@@ -22,7 +22,7 @@ SystemVerilog 里的 `virtual` 有三种常见写法，作用完全不同：修�
 
 在 SV 的类继承中，子类可以覆盖父类方法。若想通过**父类句柄**调用到子类的覆盖实现，父类方法必须声明为 `virtual`：
 
-```systemverilog
+```verilog
 class Base;
     virtual function void f(); $display("Base"); endfunction
 endclass
@@ -51,7 +51,7 @@ endmodule
 
 UVM 工厂在运行时决定创建哪个子类，那是**对象创建**机制；虚方法决定调用时执行哪个实现——两者是不同层面的事：
 
-```systemverilog
+```verilog
 drv = my_driver::type_id::create("drv", this); // UVM 工厂创建子组件，this 为 parent
 ```
 
@@ -67,7 +67,7 @@ drv = my_driver::type_id::create("drv", this); // UVM 工厂创建子组件，th
 
 `virtual class` 定义功能骨架：父类写公共流程，具体步骤留给子类实现；它不能直接实例化，只能被继承。骨架里可以混合“必须实现”的契约和“可覆盖”的默认实现：
 
-```systemverilog
+```verilog
 virtual class base_test;
     virtual function void execute();            // ① 流程骨架
         configure();                            //    ← 子类决定
@@ -97,7 +97,7 @@ endclass
 
 `virtual interface` 是**引用已有 interface 实例的变量**，常用于让类中的验证代码访问 DUT 接口信号，也可以作为 task/function 的参数。它不会创建 interface 实例，也不负责虚方法派发。
 
-```systemverilog
+```verilog
 interface bus_if;
     logic clk;
     logic valid;

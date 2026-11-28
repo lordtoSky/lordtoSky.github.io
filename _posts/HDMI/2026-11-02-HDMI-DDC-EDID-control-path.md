@@ -38,7 +38,7 @@ tags: [HDMI, FPGA, SystemVerilog, TMDS, DDC, I2C, EDID]
 
 核心的像素接口是同步并行接口：
 
-```systemverilog
+```verilog
 input  logic              clk_pixel;
 input  logic [23:0]       rgb;
 output logic [..:0]       cx;
@@ -210,7 +210,7 @@ BUS_RECOVERY
 
 SDA/SCL 均按开漏方式工作：
 
-```systemverilog
+```verilog
 assign ddc_scl = scl_drive_low ? 1'b0 : 1'bz;
 assign ddc_sda = sda_drive_low ? 1'b0 : 1'bz;
 ```
@@ -245,7 +245,7 @@ START
 
 顶层暴露：
 
-```systemverilog
+```verilog
 parameter int unsigned MAX_EDID_BYTES = 256;
 ```
 
@@ -420,7 +420,7 @@ RAM 端口是 9 bit，因此合法范围固定为：
 
 未来加入 E-DDC Segment Pointer、读取超过 256 B 时，地址生成器必须先使用更宽的逻辑地址比较：
 
-```systemverilog
+```verilog
 logic [9:0] logical_byte_index;
 
 if (logical_byte_index < 10'd512)

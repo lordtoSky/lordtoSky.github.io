@@ -23,7 +23,7 @@ tags: [SystemVerilog, function, task]
 
 `function` 进入后必须立即返回，因此不能写任何可能消耗仿真时间的语句：
 
-```systemverilog
+```verilog
 function automatic logic [7:0] reverse_bits(input logic [7:0] v);
     for (int i = 0; i < 8; i++) begin
         reverse_bits[i] = v[7 - i];
@@ -40,7 +40,7 @@ endfunction
 
 `task` 没有返回值，但可以包含时间控制，适合描述“按顺序发生”的行为：
 
-```systemverilog
+```verilog
 task automatic send_byte(input logic [7:0] data);
     @(posedge clk);
     valid    <= 1'b1;
@@ -58,7 +58,7 @@ endtask
 
 模块 / interface 里的子程序**默认是 static 存储**：同一个 function/task 被多处并发调用时共用内部变量，重入时容易互相踩数据。需要可重入时加 `automatic`：
 
-```systemverilog
+```verilog
 module m;
     logic       clk;
     logic       valid, ready;
@@ -80,7 +80,7 @@ endmodule
 
 ## 在类与 UVM 中的写法
 
-```systemverilog
+```verilog
 class driver extends uvm_driver #(bus_item);
     `uvm_component_utils(driver)
 
