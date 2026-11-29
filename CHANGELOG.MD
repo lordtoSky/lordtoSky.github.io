@@ -28,6 +28,25 @@
 
 ---
 
+## 2026-11-29 · 发布 function 与 task 文章（完成稿）
+
+- 内容：检查并发布完成稿：front matter 完整（`layout` / `title` / `date` / `description` / `tags`），正文 6 个二级标题、2 个 `verilog` 代码块、3 张表格；线上用新版覆盖此前的草稿内容。
+- 文件：`_posts/SystemVerilog/2026-11-28-SystemVerilog-function-and-task.md`、`CHANGELOG.MD`
+- 验证：YAML、UTF-8 无 BOM、代码围栏配对、表格列数一致、无重复 H1；推送后确认线上正文为新版且代码块高亮正常。
+- 提交：本次推送
+
+## 2026-11-29 · 重编 function 与 task 文章
+
+- 内容：重整文章结构，统一对照表与正文；保留饱和加法函数示例，增加等待时钟的 task 示例；将 Verilog-2001 与 SystemVerilog 差异改为精简表格，并修正时间控制、返回值、综合和生命周期的表述。
+- 文件：`_posts/SystemVerilog/2026-11-28-SystemVerilog-function-and-task.md`、`CHANGELOG.MD`。
+- 验证：按 IEEE 1800-2017 和综合工具文档核对语义；检查表格、代码示例与 `git diff --check`。
+
+## 2026-11-29 · 完善 function 与 task 对照表
+
+- 内容：为《SystemVerilog 中的 function 与 task》补充仿真时间、返回、参数、调用方式、调用关系和综合条件的对照表；同步修正正文中关于 `void function`、`always_ff`、综合与 `automatic/static` 默认生命周期的错误表述。
+- 文件：`_posts/SystemVerilog/2026-11-28-SystemVerilog-function-and-task.md`、`CHANGELOG.MD`。
+- 验证：按 IEEE 1800-2017 与综合工具文档核对语义，检查 Markdown 表格及 `git diff --check`。
+
 ## 2026-11-28 · 修复 SystemVerilog 代码块渲染
 
 - 问题：线上 SystemVerilog 代码块输出为裸 `<pre><code class="language-systemverilog">`，没有 token 高亮；`syntax.css` 又给裸 `<pre>` 设了浅色文字而没有深色背景，白底浅灰字几乎看不清。
