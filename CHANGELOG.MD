@@ -30,7 +30,7 @@
 
 ## 2026-11-29 · 发布 function 与 task 文章（完成稿）
 
-- 内容：检查并发布完成稿：front matter 完整（`layout` / `title` / `date` / `description` / `tags`），正文 6 个二级标题、2 个 `verilog` 代码块、3 张表格；线上用新版覆盖此前的草稿内容。
+- 内容：检查并发布完成稿：front matter 完整（`layout` / `title` / `date` / `description` / `tags`），正文 6 个二级标题、2 个 `verilog` 代码块、2 张表格；线上用新版覆盖此前的草稿内容。
 - 文件：`_posts/SystemVerilog/2026-11-28-SystemVerilog-function-and-task.md`、`CHANGELOG.MD`
 - 验证：YAML、UTF-8 无 BOM、代码围栏配对、表格列数一致、无重复 H1；推送后确认线上正文为新版且代码块高亮正常。
 - 提交：本次推送
