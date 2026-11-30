@@ -28,6 +28,13 @@
 
 ---
 
+## 2026-11-30 · 新建亚稳态空白草稿
+
+- 内容：在 SystemVerilog 目录下新建《亚稳态》空白文章，设置 `published: false`，待正文写完后发布。
+- 文件：`_posts/SystemVerilog/2026-11-30-metastability.md`、`CHANGELOG.MD`
+- 验证：front matter 通过 YAML 解析；`published: false`，线上不生成页面。
+- 提交：本次推送
+
 ## 2026-11-30 · 新建流水级空白草稿
 
 - 内容：在 SystemVerilog 目录下新建《流水级》空白文章，设置 `published: false`，待正文写完后发布。
