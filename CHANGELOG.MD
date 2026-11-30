@@ -28,6 +28,13 @@
 
 ---
 
+## 2026-11-30 · 新建 Moore 与 Mealy 空白草稿
+
+- 内容：在 SystemVerilog 目录下新建《Moore 与 Mealy 状态机的差异》空白文章，设置 `published: false`，待正文写完后发布。
+- 文件：`_posts/SystemVerilog/2026-11-30-moore-vs-mealy.md`、`CHANGELOG.MD`
+- 验证：front matter 通过 YAML 解析；`published: false`，线上不生成页面。
+- 提交：本次推送
+
 ## 2026-11-29 · 新建 static 与 automatic 空白草稿
 
 - 内容：新建《SystemVerilog 中的 static 与 automatic》空白文章，设置 `published: false`，待正文写完后发布。
