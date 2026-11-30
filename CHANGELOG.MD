@@ -28,6 +28,20 @@
 
 ---
 
+## 2026-11-30 · 新建复位机制空白草稿
+
+- 内容：在 SystemVerilog 目录下新建《复位机制》空白文章，设置 `published: false`，待正文写完后发布。
+- 文件：`_posts/SystemVerilog/2026-11-30-reset-mechanisms.md`、`CHANGELOG.MD`
+- 验证：front matter 通过 YAML 解析；`published: false`，线上不生成页面。
+- 提交：本次推送
+
+## 2026-11-30 · 博客管理 skill 归档到仓库
+
+- 内容：把 `blog-jekyll-publish`、`blog-jekyll-ops` 两个 DSH skill（含 references 与校验脚本）复制到仓库 `.dsh/skills/`，作为项目级 skill 随 git 版本化；随后删除用户级 `~/.dsh/skills` 下的同名副本，避免两份内容漂移。项目级 skill 优先级高于用户级，在博客仓库内直接加载仓库版本。
+- 文件：`.dsh/skills/blog-jekyll-publish/**`、`.dsh/skills/blog-jekyll-ops/**`、`CHANGELOG.MD`
+- 验证：`.dsh` 以点开头，Jekyll 默认不发布；推送后确认 `/.dsh/` 为 404、站点篇数不变；`skill` 工具加载时基目录指向仓库路径。
+- 提交：本次推送
+
 ## 2026-11-30 · 新建 Setup 与 Hold 时序分析空白草稿
 
 - 内容：在 SystemVerilog 目录下新建《Setup 与 Hold 时序分析》空白文章，设置 `published: false`，待正文写完后发布。
